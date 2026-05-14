@@ -1,3 +1,16 @@
+-Criar Repositório 
+-Criar projeto react - Vite --template react-ts
+
+-Instalar dependências:  
+-Tailwindcss e types
+-Axios
+-react-router-dom
+
+-Criar pastas de organização
+
+
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
