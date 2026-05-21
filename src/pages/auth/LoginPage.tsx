@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { loginRequest } from "../../services/authService";
+import { useAuth } from "../../hooks/useAuth";
+import { ButtonPersonalizado } from "../../components/Button";
 
 interface LoginFormData {
     email: string;
@@ -10,6 +11,7 @@ interface LoginFormData {
 
 export function LoginPage() {
     const navigate = useNavigate();
+    const {signIn} = useAuth();
     const [serverError, setServerError] = useState("");
 
     const {
@@ -22,11 +24,7 @@ export function LoginPage() {
         console.log("Data", data);
         try {
             setServerError("");
-            const response = await loginRequest(data);
-            localStorage.setItem("token", response.token);
-            localStorage.setItem("user", JSON.stringify(response.user));
-            localStorage.setItem("role", response.user.role);
-
+            await signIn(data);
             navigate("/app/dashboard")
         } catch (error) {
             console.log(error);
@@ -94,13 +92,18 @@ export function LoginPage() {
                         )
                     }
 
-                    <button
+                  { /* <button
                         type="submit"
                         disabled={isSubmitting}
                         className="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition houver:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
                     >
                         {isSubmitting ? "Entrando..." : "Entrar"}
-                    </button>
+                    </button> */}
+
+                    <ButtonPersonalizado
+                        isSubmitting={isSubmitting}
+                        style="w-full rounded-lg bg-red-600 px-4 py-2"
+                    ></ButtonPersonalizado>
                 </form>
             </section>
         </main>
